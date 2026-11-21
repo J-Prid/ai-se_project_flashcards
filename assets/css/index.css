@@ -6,14 +6,14 @@
 
 @import url("./nav.css");
 
-@import url("./decks.css");
+@import url("./gallery.css");
 
-@import url("./deck.css");
+@import url("./card.css");
 
 @import url("./footer.css");
 
 @import url("./carousel.css");
 
-@import url("./card.css");
+@import url("./card-carousel.css");
 
 @import url("./not-found.css");

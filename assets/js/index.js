@@ -5,7 +5,7 @@ import { renderCarouselView } from "./carousel.js";
 console.log(decks);
 
 const deckTemplate = document.querySelector("#deck-template");
-const deckList = document.querySelector(".decks__list");
+const deckList = document.querySelector(".gallery__list");
 const sections = document.querySelectorAll(".page__main-content > *");
 
 function updateVisibleSection() {
@@ -35,17 +35,17 @@ updateVisibleSection();
 
 function createDeckEl(item) {
   const copy = deckTemplate.content.cloneNode(true);
-  const deckTitle = copy.querySelector(".deck__title");
-  const deckEl = copy.querySelector(".deck");
+  const deckTitle = copy.querySelector(".card__title");
+  const deckEl = copy.querySelector(".card");
   const colorName = hexToString(item.color);
-  const deckCount = copy.querySelector(".deck__count");
-  const deckLink = copy.querySelector(".deck__link");
+  const deckCount = copy.querySelector(".card__count");
+  const deckLink = copy.querySelector(".card__link");
   deckLink.href = `#carousel/${item.id}`;
   deckCount.textContent = `${item.cards.length} cards`;
-  deckEl.classList.add(`deck_color_${colorName}`);
+  deckEl.classList.add(`card_color_${colorName}`);
   deckTitle.textContent = item.name;
 
-  const deleteBtn = copy.querySelector(".deck__delete-btn");
+  const deleteBtn = copy.querySelector(".card__delete-btn");
   deleteBtn.addEventListener("click", function () {
     deckEl.remove();
   });

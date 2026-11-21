@@ -43,18 +43,18 @@
         </div>
         <button class="carousel__btn carousel__btn_type_flip"></button>
       </section>
-      <div class="decks" id="home">
-        <h2 class="decks__title">My Decks</h2>
-        <div class="decks__rows">
-          <ul class="decks__list">
+      <div class="gallery" id="home">
+        <h2 class="gallery__title">My Decks</h2>
+        <div class="gallery__rows">
+          <ul class="gallery__list">
             <template id="deck-template">
-              <li class="deck deck_color_green">
-                <a class="deck__link" href="#"></a>
-                <p class="deck__title"></p>
-                <div class="deck__row">
-                  <span class="deck__count"></span>
+              <li class="card card_color_green">
+                <a class="card__link" href="#"></a>
+                <p class="card__title"></p>
+                <div class="card__row">
+                  <span class="card__count"></span>
                   <button
-                    class="deck__delete-btn"
+                    class="card__delete-btn"
                     type="button"
                     aria-label="Delete this deck"
                   ></button>
@@ -62,7 +62,7 @@
               </li>
             </template>
           </ul>
-          <button class="decks__new-deck-btn" type="button">+ New Deck</button>
+          <button class="gallery__new-card-btn" type="button">+ New Deck</button>
         </div>
       </div>
       <section id="not-found" class="not-found">
