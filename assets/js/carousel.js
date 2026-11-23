@@ -3,7 +3,6 @@ import {
   removeColorClasses,
   getCarouselTitleString,
 } from "./colors.js";
-import { decks } from "./decks.js";
 
 function renderCarouselView(deck) {
   let currentIndex = 0;
@@ -28,6 +27,12 @@ function renderCarouselView(deck) {
   }
 
   function updateArrows() {
+    if (cards.length === 0) {
+      disableButton(leftBtn);
+      disableButton(rightBtn);
+      return;
+    }
+
     if (currentIndex === 0) {
       disableButton(leftBtn);
     } else {
@@ -45,9 +50,19 @@ function renderCarouselView(deck) {
     const colorName = hexToString(deck.color);
 
     removeColorClasses(cardEl);
-    cardEl.classList.add(`card__carousel_color_${colorName}`);
-    cardTitleEl.textContent = getCarouselTitleString(deck, currentIndex);
+    if (colorName) {
+      cardEl.classList.add(`card__carousel_color_${colorName}`);
+    }
     updateArrows();
+
+    if (cards.length === 0) {
+      cardTitleEl.textContent = `${deck.name} / 0 / 0`;
+      cardTextEl.textContent = "No cards in this deck";
+      cardEl.classList.remove("carousel__card_color_white");
+      return;
+    }
+
+    cardTitleEl.textContent = getCarouselTitleString(deck, currentIndex);
 
     if (showingQuestion) {
       cardTextEl.textContent = deck.cards[currentIndex].question;
@@ -58,26 +73,29 @@ function renderCarouselView(deck) {
     }
   }
 
-  rightBtn.addEventListener("click", () => {
+  rightBtn.onclick = () => {
     if (currentIndex < deck.cards.length - 1) {
       currentIndex++;
       showingQuestion = true;
       updateDisplay();
     }
-  });
+  };
 
-  leftBtn.addEventListener("click", () => {
+  leftBtn.onclick = () => {
     if (currentIndex > 0) {
       currentIndex--;
       showingQuestion = true;
       updateDisplay();
     }
-  });
+  };
 
-  cardBtnEl.addEventListener("click", () => {
+  cardBtnEl.onclick = () => {
+    if (cards.length === 0) {
+      return;
+    }
     showingQuestion = !showingQuestion;
     updateDisplay();
-  });
+  };
 
   updateDisplay();
 }

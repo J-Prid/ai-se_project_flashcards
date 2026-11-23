@@ -19,17 +19,55 @@
   padding: 0;
 }
 
+.gallery__practice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.gallery__practice .gallery__title {
+  margin: 0;
+}
+
+.gallery__practice-btn {
+  padding: 12px 16px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background:
+    linear-gradient(0deg, #1a1a1a, #1a1a1a),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 55.81%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+  background-blend-mode: overlay;
+}
+
+.gallery__practice-btn:hover {
+  background-color: #333;
+}
+
 .gallery__new-card-btn {
   display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
   background-color: #d9d9d9;
   padding: 20px;
   width: 325px;
   height: 205px;
+  font-family: inherit;
   font-weight: 700;
   font-size: 24px;
   line-height: 1.2;
   color: #1a1a1a80;
+  text-align: left;
   border-radius: 20px;
+  border: none;
   cursor: pointer;
 }
 

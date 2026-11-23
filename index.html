@@ -43,7 +43,7 @@
         </div>
         <button class="carousel__btn carousel__btn_type_flip"></button>
       </section>
-      <div class="gallery" id="home">
+      <section class="gallery" id="home">
         <h2 class="gallery__title">My Decks</h2>
         <div class="gallery__rows">
           <ul class="gallery__list">
@@ -64,44 +64,36 @@
           </ul>
           <button class="gallery__new-card-btn" type="button">+ New Deck</button>
         </div>
-        <div class="gallery" id="deck-view">
-          <div class="gallery__practice">
-            <h2 class="gallery__title"></h2>
-            <button class="gallery__practice-btn" type="button">Practice</button>
-          </div>
+      </section>
+      <section class="gallery" id="deck-view" hidden>
+        <div class="gallery__practice">
+          <h2 class="gallery__title"></h2>
+          <button class="gallery__practice-btn" type="button">Practice</button>
+        </div>
         <div class="gallery__rows">
-          <ul class="gallery__list">
-            <template id="deck-template">
-              <li class="card card_color_green">
-                <a class="card__link" href="#"></a>
-                <p class="card__title"></p>
-                <div class="card__row">
-                  <span class="card__count"></span>
-                  <button
-                    class="card__delete-btn"
-                    type="button"
-                    aria-label="Delete this deck"
-                  ></button>
-                </div>
-              </li>
-            </template>
+          <ul class="gallery__list" id="deck-card-list">
             <template id="flashcard-template">
-              <li class="card card_color_green">
+              <li class="card">
                 <p class="card__title"></p>
                 <div class="card__row">
-                  <button class="card__flip-btn" type="button" aria-label="Flip card"></button>
+                  <button
+                    class="card__flip-btn"
+                    type="button"
+                    aria-label="Show answer"
+                    aria-pressed="false"
+                  ></button>
                   <button
                     class="card__delete-btn"
                     type="button"
-                    aria-label="Delete this deck"
+                    aria-label="Delete this card"
                   ></button>
                 </div>
               </li>
             </template>
           </ul>
-          <button class="deck-view__view-deck-btn" type="button">View</button>
+          <button class="gallery__new-card-btn" type="button">+ New Card</button>
         </div>
-      </div>
+      </section>
       <section id="not-found" class="not-found">
         <h2 class="not-found__status-code">404</h2>
         <p class="not-found__text">Sorry, nothing found!</p>

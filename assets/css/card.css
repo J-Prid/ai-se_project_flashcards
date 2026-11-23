@@ -15,17 +15,26 @@
   line-height: 1.2;
 }
 
-.card__delete-btn::before {
+.card__delete-btn::before,
+.card__flip-btn::before {
   content: "";
   display: block;
   width: 24px;
   height: 24px;
   background-size: contain;
-  background-repeat: inherit;
+  background-repeat: no-repeat;
+}
+
+.card__delete-btn::before {
   background-image: url(../images/delete.svg);
 }
 
-.card__delete-btn {
+.card__flip-btn::before {
+  background-image: url(../images/flip.svg);
+}
+
+.card__delete-btn,
+.card__flip-btn {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -34,14 +43,15 @@
   height: 24px;
   background-color: transparent;
   background-repeat: no-repeat;
-  opacity: 50%;
+  opacity: 100%;
   cursor: pointer;
   border: none;
   padding: 0;
   z-index: 2;
 }
 
-.card__delete-btn:hover {
+.card__delete-btn:hover,
+.card__flip-btn:hover {
   opacity: 1;
 }
 
@@ -71,6 +81,10 @@
   background-color: #91a8f9;
 }
 
+.card_color_green {
+  background-color: #64d583;
+}
+
 .card_color_pink {
   background-color: #ee92d7;
 }
@@ -85,4 +99,8 @@
 
 .card_color_yellow {
   background-color: #f5d770;
+}
+
+.card_color_white {
+  background-color: #fff;
 }
