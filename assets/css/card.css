@@ -104,3 +104,11 @@
 .card_color_white {
   background-color: #fff;
 }
+
+@media screen and (max-width: 750px) {
+  .card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 325 / 205;
+  }
+}

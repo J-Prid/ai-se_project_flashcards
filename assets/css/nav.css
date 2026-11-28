@@ -7,6 +7,8 @@
   margin: 0px;
   padding: 0px;
   list-style: none;
+  position: relative;
+  top: 5px;
 }
 
 .nav__link {
@@ -14,9 +16,16 @@
   text-decoration: none;
   font-weight: 500;
   font-size: 16px;
+  line-height: 100%;
   cursor: pointer;
 }
 
 .nav__link:hover {
   text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+  .nav__links {
+    gap: 18px;
+  }
 }

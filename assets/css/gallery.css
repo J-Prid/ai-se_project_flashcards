@@ -75,3 +75,18 @@
   background-color: #c5c5c5;
   color: #1a1a1a;
 }
+
+@media screen and (max-width: 750px) {
+  .gallery__new-card-btn {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 325 / 205;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .gallery__title {
+    margin-bottom: 20px;
+    font-size: 32px;
+  }
+}

@@ -88,3 +88,10 @@
   height: 24px;
   background-image: url(../images/flip.svg);
 }
+
+@media screen and (max-width: 600px) {
+  .carousel__title {
+    font-size: 32px;
+    font-weight: 700;
+  }
+}
