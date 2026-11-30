@@ -81,6 +81,8 @@
     width: 100%;
     height: auto;
     aspect-ratio: 325 / 205;
+    padding: 20px 12px;
+    margin-bottom: 16px;
   }
 }
 
