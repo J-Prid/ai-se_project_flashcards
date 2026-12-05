@@ -15,12 +15,14 @@
   color: #1a1a1a80;
 }
 
-.carousel__row {
-  display: flex;
-  flex-direction: row;
+.carousel__grid {
+  display: grid;
   justify-content: center;
   align-items: center;
   gap: 20px;
+  grid-template-areas:
+    "left-btn card right-btn"
+    ". flip-btn . ";
 }
 
 .carousel__card {
@@ -33,6 +35,7 @@
   border-radius: 20px;
   box-sizing: border-box;
   padding: 20px;
+  grid-area: card;
 }
 
 .carousel__card-text {
@@ -68,6 +71,10 @@
   background-image: url(../images/left.svg);
 }
 
+.carousel__btn_type_left {
+  grid-area: left-btn;
+}
+
 .carousel__btn_disabled {
   opacity: 20%;
   cursor: not-allowed;
@@ -81,6 +88,11 @@
   background-image: url(../images/right.svg);
 }
 
+.carousel__btn_type_right {
+  justify-self: end;
+  grid-area: right-btn;
+}
+
 .carousel__btn_type_flip::before {
   content: "";
   display: block;
@@ -89,9 +101,31 @@
   background-image: url(../images/flip.svg);
 }
 
-@media screen and (max-width: 600px) {
+.carousel__btn_type_flip {
+  justify-self: center;
+  grid-area: flip-btn;
+}
+
+@media screen and (max-width: 650px) {
   .carousel__title {
-    font-size: 32px;
+    font-size: 14px;
     font-weight: 700;
+  }
+
+  .carousel__card {
+    width: 353px;
+    height: 420px;
+  }
+
+  .carousel__grid {
+    width: 353px;
+    grid-template-areas:
+      "card card card"
+      "left-btn flip-btn right-btn ";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .carousel__card_color_white .carousel__card-text {
+    font-size: 20px;
   }
 }

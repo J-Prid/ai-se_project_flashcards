@@ -8,6 +8,7 @@ const deckList = document.querySelector("#home .gallery__list");
 const deckView = document.querySelector("#deck-view");
 const sections = document.querySelectorAll(".page__main-content > *");
 const deckCountElements = new Map();
+const page = document.body;
 
 function updateVisibleSection() {
   const id = window.location.hash.slice(1) || "home";
@@ -30,6 +31,12 @@ function updateVisibleSection() {
   } else if (![...sections].includes(sectionToShow)) {
     sectionToShow = document.getElementById("not-found");
   }
+
+  page.classList.toggle(
+    "page_no-mobile-bar",
+    sectionToShow === document.getElementById("carousel") ||
+      sectionToShow === document.getElementById("not-found"),
+  );
 
   sections.forEach((section) => {
     section.hidden = section !== sectionToShow;
