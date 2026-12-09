@@ -118,12 +118,12 @@
   }
 
   .carousel__card {
-    width: 353px;
+    width: auto;
     height: 420px;
   }
 
   .carousel__grid {
-    width: 353px;
+    width: auto;
     grid-template-areas:
       "card card card"
       "left-btn flip-btn right-btn ";

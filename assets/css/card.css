@@ -1,6 +1,7 @@
 .card__title {
   margin-block-start: 0;
   margin-block-end: 0;
+  overflow-wrap: break-word;
 }
 
 .card__row {

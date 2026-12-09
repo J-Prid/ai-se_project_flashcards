@@ -21,6 +21,7 @@
     width: calc(100% - 40px);
     left: 0;
     right: 0;
+    white-space: nowrap;
   }
 
   .gallery__practice-btn {
