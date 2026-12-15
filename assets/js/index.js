@@ -7,6 +7,7 @@ const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector("#home .gallery__list");
 const deckView = document.querySelector("#deck-view");
 const sections = document.querySelectorAll(".page__main-content > *");
+const newDeck = document.querySelector("#home .gallery__new-card-btn");
 const deckCountElements = new Map();
 const page = document.body;
 
@@ -81,3 +82,7 @@ function renderDeckEl(item) {
 decks.forEach(renderDeckEl);
 window.addEventListener("hashchange", updateVisibleSection);
 updateVisibleSection();
+
+newDeck.addEventListener("click", () => {
+  window.location.hash = "new-deck-view";
+});
