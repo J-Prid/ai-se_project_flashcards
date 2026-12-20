@@ -2,6 +2,7 @@ import { decks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector("#home .gallery__list");
@@ -29,6 +30,9 @@ function updateVisibleSection() {
         sectionToShow = document.getElementById("carousel");
       }
     }
+  }
+  if (route === "new-deck-view") {
+    disableSubmitBtn();
   } else if (![...sections].includes(sectionToShow)) {
     sectionToShow = document.getElementById("not-found");
   }
