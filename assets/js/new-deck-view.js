@@ -36,6 +36,41 @@ function normalizeColor(color) {
 const newDeckForm = document.querySelector("#new-deck-form");
 const submitBtn = document.querySelector(".new-deck-view__submit-btn");
 const textArea = document.querySelector("textarea");
+const errorModal = document.querySelector("#error-modal");
+const closeBtn = document.querySelector(".modal__close");
+const errorMessage = document.querySelector(".modal__error");
+
+function openModal(errorModal) {
+  errorModal.classList.add("modal_visible");
+}
+
+function closeModal(errorModal) {
+  errorModal.classList.remove("modal_visible");
+}
+
+closeBtn.addEventListener("click", () => {
+  closeModal(errorModal);
+});
+
+function showError(message) {
+  errorMessage.textContent = message;
+  openModal(errorModal);
+}
+
+function validateName(name) {
+  if (typeof name != "string" || name.length < 2 || name.length > 80) {
+    return null;
+  }
+  return name;
+}
+
+function parseJSON(jsonString) {
+  try {
+    return JSON.parse(jsonString);
+  } catch (error) {
+    return null;
+  }
+}
 
 function disableSubmitBtn() {
   submitBtn.disabled = false;
@@ -46,9 +81,34 @@ newDeckForm.addEventListener("submit", function (e) {
 
   const formData = new FormData(e.target);
   const values = Object.fromEntries(formData);
-  const jsonData = JSON.parse(textArea.value);
-  const id = `${slugify(jsonData.name)}-${Date.now()}`;
+  const jsonData = parseJSON(textArea.value);
   const color = normalizeColor(values.color);
+
+  if (jsonData === null) {
+    showError("JSON parsing failed");
+    return;
+  }
+
+  if (validateName(jsonData.name) === null) {
+    showError("name invalid");
+    return;
+  }
+
+  if (!Array.isArray(jsonData.cards)) {
+    showError("cards are invalid");
+    return;
+  }
+
+  if (typeof jsonData.color === "string") {
+    if (jsonData.color.toLowerCase() != color) {
+      showError(
+        "Invalid card color use one of: #64D583, #91A8F9, #EE92D7, #AA8EF0, #EE955E, #F5D770",
+      );
+      return;
+    }
+  }
+
+  const id = `${slugify(jsonData.name)}-${Date.now()}`;
 
   decks.push({
     id,
