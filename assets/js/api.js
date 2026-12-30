@@ -16,4 +16,16 @@ function processResponse(res) {
   return Promise.reject(`Error: ${res.status}`);
 }
 
-export { getDecks };
+function deleteDeck(deckId) {
+  return fetch(`${baseUrl}/decks/${deckId}`, {
+    method: "DELETE",
+    headers: headers,
+  }).then((res) => {
+    if (res.ok) {
+      return res.json();
+    }
+    return Promise.reject(`Error: ${res.status}`);
+  });
+}
+
+export { getDecks, deleteDeck };

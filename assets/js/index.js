@@ -3,7 +3,7 @@ import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { disableSubmitBtn, showError } from "./new-deck-view.js";
-import { getDecks } from "./api.js";
+import { getDecks, deleteDeck } from "./api.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector("#home .gallery__list");
@@ -49,6 +49,13 @@ function updateVisibleSection() {
   });
 }
 
+function removeDeckByID(deckId) {
+  const index = fetchedDecks.findIndex((deck) => deck._id === deckId);
+  if (index !== -1) {
+    fetchedDecks.splice(index, 1);
+  }
+}
+
 function updateDeckCount(deck) {
   const deckCount = deckCountElements.get(deck._id);
   if (deckCount) {
@@ -72,8 +79,16 @@ function createDeckEl(item) {
   deckTitle.textContent = item.name;
 
   const deleteBtn = copy.querySelector(".card__delete-btn");
-  deleteBtn.addEventListener("click", function () {
-    deckEl.remove();
+  deleteBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    deleteDeck(item._id)
+      .then(() => {
+        deckEl.remove();
+        removeDeckByID(item._id);
+      })
+      .catch(() => {
+        showError("Can't delete deck");
+      });
   });
 
   return copy;
