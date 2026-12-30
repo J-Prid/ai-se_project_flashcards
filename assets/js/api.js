@@ -1,4 +1,5 @@
 const baseUrl = "https://se-flashcards-api.en.tripleten-services.com/v1";
+
 const headers = {
   "Content-Type": "application/json",
   Authorization: "01a2c04e-3aa2-7459-95c6-ba3214c2cf9a",

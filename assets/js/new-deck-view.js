@@ -1,4 +1,4 @@
-import { decks } from "./decks.js";
+import { fetchedDecks } from "./decks.js";
 
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 
@@ -108,16 +108,16 @@ newDeckForm.addEventListener("submit", function (e) {
     }
   }
 
-  const id = `${slugify(jsonData.name)}-${Date.now()}`;
+  const _id = `${slugify(jsonData.name)}-${Date.now()}`;
 
-  decks.push({
-    id,
+  fetchedDecks.push({
+    _id,
     color,
     cards: jsonData.cards,
     name: jsonData.name,
   });
 
-  window.location.hash = "deck/" + id;
+  window.location.hash = "deck/" + _id;
 });
 
 export { disableSubmitBtn, showError };

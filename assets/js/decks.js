@@ -759,6 +759,8 @@ const decks = [
   },
 ];
 
+const fetchedDecks = [];
+
 /**
  * Retrieves a deck object by its ID from the decks array.
  *
@@ -766,7 +768,7 @@ const decks = [
  * @returns {object|undefined} The deck object if found, undefined otherwise
  */
 function getDeckByID(deckId) {
-  return decks.find((deck) => deck.id === deckId);
+  return fetchedDecks.find((deck) => deck._id === deckId);
 }
 
-export { decks, getDeckByID };
+export { getDeckByID, fetchedDecks };

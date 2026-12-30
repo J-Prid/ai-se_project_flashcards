@@ -9,7 +9,7 @@ const practiceButton = deckView.querySelector(".gallery__practice-btn");
 function renderDeckView(deck, onCardsChanged) {
   deckViewTitle.textContent = deck.name;
   practiceButton.onclick = () => {
-    window.location.hash = `carousel/${deck.id}`;
+    window.location.hash = `carousel/${deck._id}`;
   };
   flashcardList.querySelectorAll(".card").forEach((cardEl) => cardEl.remove());
   deck.cards.forEach((item) => {

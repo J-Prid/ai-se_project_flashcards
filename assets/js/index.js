@@ -1,10 +1,9 @@
-import { decks, getDeckByID } from "./decks.js";
+import { getDeckByID, fetchedDecks } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
-import { disableSubmitBtn } from "./new-deck-view.js";
+import { disableSubmitBtn, showError } from "./new-deck-view.js";
 import { getDecks } from "./api.js";
-import { showError } from "./new-deck-view.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector("#home .gallery__list");
@@ -51,7 +50,7 @@ function updateVisibleSection() {
 }
 
 function updateDeckCount(deck) {
-  const deckCount = deckCountElements.get(deck.id);
+  const deckCount = deckCountElements.get(deck._id);
   if (deckCount) {
     deckCount.textContent = `${deck.cards.length} cards`;
   }
@@ -64,9 +63,9 @@ function createDeckEl(item) {
   const colorName = hexToString(item.color);
   const deckCount = copy.querySelector(".card__count");
   const deckLink = copy.querySelector(".card__link");
-  deckLink.href = `#deck/${item.id}`;
+  deckLink.href = `#deck/${item._id}`;
   deckCount.textContent = `${item.cards.length} cards`;
-  deckCountElements.set(item.id, deckCount);
+  deckCountElements.set(item._id, deckCount);
   if (colorName) {
     deckEl.classList.add(`card_color_${colorName}`);
   }
@@ -89,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
   getDecks()
     .then((decks) => {
       decks.forEach(renderDeckEl);
+      fetchedDecks.push(...decks);
     })
     .catch(() => {
       showError("Can't fetch decks");
