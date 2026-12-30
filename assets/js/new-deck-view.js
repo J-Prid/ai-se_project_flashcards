@@ -120,4 +120,4 @@ newDeckForm.addEventListener("submit", function (e) {
   window.location.hash = "deck/" + id;
 });
 
-export { disableSubmitBtn };
+export { disableSubmitBtn, showError };

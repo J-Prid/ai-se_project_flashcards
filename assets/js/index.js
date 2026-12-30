@@ -3,6 +3,8 @@ import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { disableSubmitBtn } from "./new-deck-view.js";
+import { getDecks } from "./api.js";
+import { showError } from "./new-deck-view.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector("#home .gallery__list");
@@ -83,9 +85,20 @@ function renderDeckEl(item) {
   deckList.prepend(deckEl);
 }
 
-decks.forEach(renderDeckEl);
+document.addEventListener("DOMContentLoaded", () => {
+  getDecks()
+    .then((decks) => {
+      decks.forEach(renderDeckEl);
+    })
+    .catch(() => {
+      showError("Can't fetch decks");
+    })
+    .finally(() => {
+      updateVisibleSection();
+    });
+});
+
 window.addEventListener("hashchange", updateVisibleSection);
-updateVisibleSection();
 
 newDeck.addEventListener("click", () => {
   window.location.hash = "new-deck-view";
