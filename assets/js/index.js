@@ -1,5 +1,5 @@
 import { getDeckByID, fetchedDecks } from "./decks.js";
-import { hexToString } from "./colors.js";
+import { hexToString, removeColorClasses } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { disableSubmitBtn, showError } from "./new-deck-view.js";
@@ -73,6 +73,7 @@ function createDeckEl(item) {
   deckLink.href = `#deck/${item._id}`;
   deckCount.textContent = `${item.cards.length} cards`;
   deckCountElements.set(item._id, deckCount);
+  removeColorClasses(deckEl);
   if (colorName) {
     deckEl.classList.add(`card_color_${colorName}`);
   }

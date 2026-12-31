@@ -28,4 +28,12 @@ function deleteDeck(deckId) {
   });
 }
 
-export { getDecks, deleteDeck };
+function addDeck({ name, color, cards }) {
+  return fetch(`${baseUrl}/decks`, {
+    headers,
+    method: "POST",
+    body: JSON.stringify({ name, color, cards }),
+  }).then(processResponse);
+}
+
+export { getDecks, deleteDeck, addDeck };
