@@ -13,6 +13,9 @@ const newDeck = document.querySelector("#home .gallery__new-card-btn");
 const deckCountElements = new Map();
 const page = document.body;
 
+/**
+ * Displays the page section that matches the current URL hash.
+ */
 function updateVisibleSection() {
   const id = window.location.hash.slice(1) || "home";
   const [route, deckId] = id.split("/");
@@ -49,6 +52,11 @@ function updateVisibleSection() {
   });
 }
 
+/**
+ * Removes a deck from the locally cached deck list.
+ *
+ * @param {string} deckId - The ID of the deck to remove.
+ */
 function removeDeckByID(deckId) {
   const index = fetchedDecks.findIndex((deck) => deck._id === deckId);
   if (index !== -1) {
@@ -56,6 +64,11 @@ function removeDeckByID(deckId) {
   }
 }
 
+/**
+ * Updates the displayed card count for a deck.
+ *
+ * @param {{_id: string, cards: Array<*>}} deck - The deck whose card count should be updated.
+ */
 function updateDeckCount(deck) {
   const deckCount = deckCountElements.get(deck._id);
   if (deckCount) {
@@ -63,6 +76,12 @@ function updateDeckCount(deck) {
   }
 }
 
+/**
+ * Creates a deck card element from a deck record.
+ *
+ * @param {{_id: string, color: string, cards: Array<*>, name: string}} item - The deck data used to populate the card.
+ * @returns {DocumentFragment} A cloned deck card template populated with the deck data.
+ */
 function createDeckEl(item) {
   const copy = deckTemplate.content.cloneNode(true);
   const deckTitle = copy.querySelector(".card__title");
@@ -95,6 +114,11 @@ function createDeckEl(item) {
   return copy;
 }
 
+/**
+ * Creates and prepends a deck card to the deck list.
+ *
+ * @param {{_id: string, color: string, cards: Array<*>, name: string}} item - The deck data used to create the card.
+ */
 function renderDeckEl(item) {
   const deckEl = createDeckEl(item);
   deckList.prepend(deckEl);

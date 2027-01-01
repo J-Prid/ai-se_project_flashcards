@@ -4,6 +4,11 @@ import {
   getCarouselTitleString,
 } from "./colors.js";
 
+/**
+ * Renders the flashcard carousel for a deck and configures its controls.
+ *
+ * @param {{name: string, color: string, cards: Array<{question: string, answer: string}>}} deck - The deck to display in the carousel.
+ */
 function renderCarouselView(deck) {
   let currentIndex = 0;
   let showingQuestion = true;
@@ -17,15 +22,29 @@ function renderCarouselView(deck) {
   const cardBtnEl = carouselEl.querySelector(".carousel__btn_type_flip");
   const cards = deck.cards;
 
+  /**
+   * Disables a carousel navigation button.
+   *
+   * @param {HTMLButtonElement} buttonEl - The button to disable.
+   */
   function disableButton(buttonEl) {
     buttonEl.classList.add("carousel__btn_disabled");
     buttonEl.disabled = true;
   }
+
+  /**
+   * Enables a carousel navigation button.
+   *
+   * @param {HTMLButtonElement} buttonEl - The button to enable.
+   */
   function enableButton(buttonEl) {
     buttonEl.classList.remove("carousel__btn_disabled");
     buttonEl.removeAttribute("disabled");
   }
 
+  /**
+   * Enables or disables navigation buttons based on the current card position.
+   */
   function updateArrows() {
     if (cards.length === 0) {
       disableButton(leftBtn);
@@ -46,6 +65,9 @@ function renderCarouselView(deck) {
     }
   }
 
+  /**
+   * Updates the carousel's card text, styling, title, and navigation buttons.
+   */
   function updateDisplay() {
     const colorName = hexToString(deck.color);
 

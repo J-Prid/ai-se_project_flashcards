@@ -4,12 +4,11 @@ import { fetchedDecks } from "./decks.js";
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 
 /**
- * Returns a consistent lowercase hex color string with a leading "#".
- * Accepts values with or without a leading "#". Returns "#64d583" as a
- * fallback if the value is missing or not a valid 6-digit hex.
+ * Normalizes a six-digit hexadecimal color value to lowercase with a leading "#".
+ * Returns "#64d583" when the value is missing or invalid.
  *
- * @param {string|undefined} color
- * @returns {string}
+ * @param {string|undefined} color - The hexadecimal color value, with or without a leading "#".
+ * @returns {string} The normalized color value or the fallback color.
  */
 function normalizeColor(color) {
   if (!color) return "#64d583";
@@ -25,10 +24,20 @@ const errorModal = document.querySelector("#error-modal");
 const closeBtn = document.querySelector(".modal__close");
 const errorMessage = document.querySelector(".modal__error");
 
+/**
+ * Displays the error modal.
+ *
+ * @param {HTMLElement} errorModal - The modal element to display.
+ */
 function openModal(errorModal) {
   errorModal.classList.add("modal_visible");
 }
 
+/**
+ * Hides the error modal.
+ *
+ * @param {HTMLElement} errorModal - The modal element to hide.
+ */
 function closeModal(errorModal) {
   errorModal.classList.remove("modal_visible");
 }
@@ -37,11 +46,22 @@ closeBtn.addEventListener("click", () => {
   closeModal(errorModal);
 });
 
+/**
+ * Displays an error message in the error modal.
+ *
+ * @param {string} message - The error message to display.
+ */
 function showError(message) {
   errorMessage.textContent = message;
   openModal(errorModal);
 }
 
+/**
+ * Checks whether a deck name is a string between 2 and 80 characters long.
+ *
+ * @param {*} name - The value to validate as a deck name.
+ * @returns {string|null} The name if valid, or null if it is invalid.
+ */
 function validateName(name) {
   if (typeof name != "string" || name.length < 2 || name.length > 80) {
     return null;
@@ -49,6 +69,12 @@ function validateName(name) {
   return name;
 }
 
+/**
+ * Parses a JSON string, returning null if parsing fails.
+ *
+ * @param {string} jsonString - The JSON text to parse.
+ * @returns {*|null} The parsed value, or null if the text is invalid JSON.
+ */
 function parseJSON(jsonString) {
   try {
     return JSON.parse(jsonString);
@@ -57,6 +83,9 @@ function parseJSON(jsonString) {
   }
 }
 
+/**
+ * Enables the new-deck submit button.
+ */
 function disableSubmitBtn() {
   submitBtn.disabled = false;
 }

@@ -9,12 +9,11 @@ const colorMap = {
 };
 
 /**
- * Returns a hexadecimal string corresponding to the provided color name
- * string. If it isn't found in the colorMap object, colorMap.default is
- * returned.
+ * Returns the hexadecimal value associated with a color name, or the default
+ * hexadecimal value when the name is not recognized.
  *
- * @param {string} colorName
- * @returns a hexadecimal string
+ * @param {string} colorName - The name of the color to look up.
+ * @returns {string} The matching hexadecimal color value or the default value.
  */
 function stringToHex(colorName) {
   const color = colorMap[colorName];
@@ -23,11 +22,10 @@ function stringToHex(colorName) {
 }
 
 /**
- * Accepts a hexadecimal string and returns the corresponding color name key,
- * if found in colorMap. If a match isn't found, null is returned.
+ * Finds the color name associated with a hexadecimal value.
  *
- * @param {string} hexValue
- * @returns a color name string
+ * @param {string} hexValue - The hexadecimal color value to look up.
+ * @returns {string|null} The matching color name, or null if no match exists.
  */
 function hexToString(hexValue) {
   const colorString = Object.keys(colorMap).find((key) => {
@@ -38,10 +36,9 @@ function hexToString(hexValue) {
 }
 
 /**
- * Accepts an HTML element and removes all BEM "_color_" modifiers from its
- * class list.
+ * Removes all BEM color modifier classes from an HTML element.
  *
- * @param {HTMLElement} element
+ * @param {HTMLElement} element - The element whose color modifier classes should be removed.
  */
 function removeColorClasses(element) {
   [...element.classList].forEach((cls) => {
@@ -51,6 +48,13 @@ function removeColorClasses(element) {
   });
 }
 
+/**
+ * Formats a deck name and card position as a carousel title.
+ *
+ * @param {{name: string, cards: Array<*>}} deck - The deck being displayed.
+ * @param {number} currentIndex - The zero-based index of the currently displayed card.
+ * @returns {string} The formatted carousel title.
+ */
 function getCarouselTitleString(deck, currentIndex) {
   return `${deck.name} / ${currentIndex + 1} /  ${deck.cards.length}`;
 }

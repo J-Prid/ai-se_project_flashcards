@@ -6,6 +6,12 @@ const deckViewTitle = deckView.querySelector(".gallery__title");
 const flashcardList = document.querySelector("#deck-card-list");
 const practiceButton = deckView.querySelector(".gallery__practice-btn");
 
+/**
+ * Renders a deck's flashcards and configures its practice navigation.
+ *
+ * @param {{_id: string, name: string, color: string, cards: Array<{question: string, answer: string}>}} deck - The deck to render.
+ * @param {function(Object): void} onCardsChanged - Callback invoked with the deck when its cards change.
+ */
 function renderDeckView(deck, onCardsChanged) {
   deckViewTitle.textContent = deck.name;
   practiceButton.onclick = () => {
@@ -17,6 +23,14 @@ function renderDeckView(deck, onCardsChanged) {
   });
 }
 
+/**
+ * Creates a flashcard element with flip and delete controls.
+ *
+ * @param {{question: string, answer: string}} item - The flashcard data.
+ * @param {{color: string, cards: Array<{question: string, answer: string}>}} deck - The deck containing the flashcard.
+ * @param {function(Object): void} onCardsChanged - Callback invoked with the deck after a flashcard is deleted.
+ * @returns {DocumentFragment} A cloned flashcard template populated with the flashcard data.
+ */
 function createFlashcardEl(item, deck, onCardsChanged) {
   const copy = flashcardTemplate.content.cloneNode(true);
   const cardEl = copy.querySelector(".card");

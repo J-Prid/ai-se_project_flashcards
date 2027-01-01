@@ -1,10 +1,10 @@
 const fetchedDecks = [];
 
 /**
- * Retrieves a deck object by its ID from the decks array.
+ * Finds a deck in the cached deck list by its unique identifier.
  *
- * @param {string} deckId - The unique identifier of the deck to retrieve
- * @returns {object|undefined} The deck object if found, undefined otherwise
+ * @param {string} deckId - The unique identifier of the deck to find.
+ * @returns {{_id: string, name: string, color: string, cards: Array<{question: string, answer: string}>}|undefined} The matching deck, or undefined if no deck is found.
  */
 function getDeckByID(deckId) {
   return fetchedDecks.find((deck) => deck._id === deckId);
